@@ -547,6 +547,7 @@ module Raabro
 
     def parse(input, opts={})
 
+      opts = opts.dup
       d = opts[:debug].to_i
       opts[:rewrite] = false if d > 0
       opts[:all] = false if d > 1

@@ -22,8 +22,9 @@ module Raabro
         m = @string[@offset..-1].match(str_rex_or_block)
         m && (m.offset(0).first == 0) ? m[0].length : false
       elsif str_rex_or_block.is_a?(Proc)
+        arity = str_rex_or_block.arity
         str_rex_or_block.call(
-          *[ @string[@offset..-1], self ].take(str_rex_or_block.arity))
+          *[ @string[@offset..-1], self ].take(arity < 0 ? 2 : arity))
       else # String or whatever responds to #to_s
         s = str_rex_or_block.to_s
         l = s.length
